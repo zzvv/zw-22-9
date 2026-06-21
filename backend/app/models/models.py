@@ -87,11 +87,25 @@ class Boarding(Base):
     daily_fee = Column(Numeric(10, 2), default=0)
     status = Column(String(20), default='checked_in')
     total_fee = Column(Numeric(10, 2), default=0)
+    extra_fee = Column(Numeric(10, 2), default=0)
+    discount_fee = Column(Numeric(10, 2), default=0)
     remark = Column(Text)
     created_at = Column(DateTime, default=datetime.now)
     pet = relationship('Pet')
     kennel = relationship('Kennel', back_populates='boardings')
     daily_cares = relationship('DailyCare', back_populates='boarding', cascade='all, delete-orphan')
+    extras = relationship('BoardingExtra', back_populates='boarding', cascade='all, delete-orphan')
+
+class BoardingExtra(Base):
+    __tablename__ = 'boarding_extras'
+    id = Column(Integer, primary_key=True, index=True)
+    boarding_id = Column(Integer, ForeignKey('boardings.id'))
+    name = Column(String(100), nullable=False)
+    amount = Column(Numeric(10, 2), default=0)
+    kind = Column(String(20), default='charge')
+    remark = Column(Text)
+    created_at = Column(DateTime, default=datetime.now)
+    boarding = relationship('Boarding', back_populates='extras')
 
 class DailyCare(Base):
     __tablename__ = 'daily_cares'

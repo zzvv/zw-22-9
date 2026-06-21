@@ -78,10 +78,23 @@ CREATE TABLE IF NOT EXISTS boardings (
   daily_fee DECIMAL(10,2) DEFAULT 0,
   status VARCHAR(20) DEFAULT 'checked_in',
   total_fee DECIMAL(10,2) DEFAULT 0,
+  extra_fee DECIMAL(10,2) DEFAULT 0,
+  discount_fee DECIMAL(10,2) DEFAULT 0,
   remark TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (pet_id) REFERENCES pets(id),
   FOREIGN KEY (kennel_id) REFERENCES kennels(id)
+);
+
+CREATE TABLE IF NOT EXISTS boarding_extras (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  boarding_id INT,
+  name VARCHAR(100) NOT NULL,
+  amount DECIMAL(10,2) DEFAULT 0,
+  kind VARCHAR(20) DEFAULT 'charge',
+  remark TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (boarding_id) REFERENCES boardings(id)
 );
 
 CREATE TABLE IF NOT EXISTS daily_cares (

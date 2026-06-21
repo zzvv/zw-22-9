@@ -134,12 +134,35 @@ class BoardingOut(BaseModel):
     daily_fee: Decimal
     status: str
     total_fee: Optional[Decimal] = None
+    extra_fee: Optional[Decimal] = Decimal("0")
+    discount_fee: Optional[Decimal] = Decimal("0")
     remark: Optional[str] = None
     created_at: datetime
     pet: Optional[PetOut] = None
     kennel: Optional[KennelOut] = None
+    extras: List['BoardingExtraOut'] = []
     class Config:
         from_attributes = True
+
+class BoardingExtraOut(BaseModel):
+    id: int
+    boarding_id: int
+    name: str
+    amount: Decimal
+    kind: str
+    remark: Optional[str] = None
+    created_at: datetime
+    class Config:
+        from_attributes = True
+
+class BoardingExtraCreate(BaseModel):
+    name: str
+    amount: Decimal = Decimal("0")
+    kind: str = "charge"
+    remark: Optional[str] = None
+
+class CheckoutRequest(BaseModel):
+    extras: List[BoardingExtraCreate] = []
 
 class BoardingCreate(BaseModel):
     pet_id: int
